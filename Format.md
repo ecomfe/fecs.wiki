@@ -3,8 +3,9 @@
 
 ## 用法
 
-    fecs format [target...]
-    fecs format [target...] --type=js,css
+> $ fecs format [target...]
+
+> $ fecs format [target...] --type=js,css
 
 
 ## 说明

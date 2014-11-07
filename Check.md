@@ -3,10 +3,11 @@
 
 ## 用法
 
-    fecs [target...]
-    fecs check [target...]
-    fecs check [target...] --type=js,css
+> $ fecs [target...]
 
+> $ fecs check [target...]
+
+> $ fecs check [target...] --type=js,css
 
 ## 说明
 
