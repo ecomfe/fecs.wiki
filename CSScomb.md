@@ -9,7 +9,17 @@ CSScomb
 
 如果想要忽略某些文件或目录，可以使用 `ignore` 参数执行，例如：
 
-> $ fecs format --type=css --ignore='**/cli/**'
+> $ fecs format --type=css --ignore='\*\*/cli/\*\*'
+
+或者在 `.csscomb.json` 中的 `exclude` 节点配置，`FECS` 配置的默认值为：
+
+```
+    "exclude": [
+        ".git/**",
+        "node_modules/**",
+        "bower_components/**"
+    ],
+```
 
 后续将会考虑支持类似 `Git` 方式的 `.gitignore` 文件来配置忽略规则。
 

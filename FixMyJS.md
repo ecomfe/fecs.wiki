@@ -9,7 +9,7 @@ FixMyJS
 
 如果想要忽略某些文件或目录，可以使用 `ignore` 参数执行，例如：
 
-> $ fecs format --type=js --ignore='**/cli/**'
+> $ fecs format --type=js --ignore='\*\*/cli/\*\*'
 
 后续将会考虑支持类似 `Git` 方式的 `.gitignore` 文件来配置忽略规则。
 
