@@ -1,7 +1,7 @@
 FECS （FrontEnt Code Style Suite）
 ----------
 
-FECS 是基于 Node.JS 的前端代码风格工具套件，包含对 JavaScript、CSS 与 HTML 的检查及格式化。
+FECS 是基于 Node.js 的前端代码风格工具套件，包含对 JavaScript、CSS 与 HTML 的检查及格式化。
 
 ## 安装
 
