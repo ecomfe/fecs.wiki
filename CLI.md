@@ -1,13 +1,13 @@
 FECS 命令参数
 =======
 
-## fecs
+### fecs
 
 > $ fecs --help
 
 > $ fecs --version
 
-### options
+#### options
 
 | 名称 | 别名 | 值类型 | 默认值 | 说明 |
 | ---  | --- | ----- | ---- | ---- |
@@ -15,7 +15,7 @@ FECS 命令参数
 |version|v|boolean|false|显示 `FECS` 的版本信息|
 
 
-## check
+### check
 
 > $ fecs [check] [pattern...] [options]
 
@@ -23,12 +23,12 @@ FECS 命令参数
 
 使用 [CSSHint](./CSSHint) 检查 `CSS` 代码的质量与风格。
 
-### pattern
+#### pattern
 
 指定 `glob` 风格的文件查找模式，默认为当前工作目录下的所有 `js/css/html`，也可以直接指定到具体的文件路径。
 
 
-## options
+### options
 
 | 名称 | 别名 | 值类型 | 默认值 | 说明 |
 | ---  | --- | ----- | ---- | ---- |
@@ -45,14 +45,14 @@ FECS 命令参数
 |type|--|string|js,css,html|指定要处理的文件类型，类型之间以 `,` 分隔|
 
 
-## format
+### format
 
 > $ fecs format [pattern...] [options]
 
 使用 [fixmyjs](./FixMyJS) 与 [jformatter](./JFormatter) 修复与格式化 `JavaScript` 代码。
 使用 [CSSBeautify](./CSSBeautify) 与 [CSScomb](./CSScomb) 修复与格式化 `CSS` 代码。
 
-## options
+### options
 
 | 名称 | 别名 | 值类型 | 默认值 | 说明 |
 | ---  | --- | ----- | ---- | ---- |
@@ -66,7 +66,7 @@ FECS 命令参数
 |type|--|string|js,css,html|指定要处理的文件类型，类型之间以 `,` 分隔|
 
 
-## index
+### index
 
 
 | 名称 | 别名 | 值类型 | 默认值 | 说明 |
