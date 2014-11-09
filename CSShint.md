@@ -10,7 +10,7 @@ CSSHint
 
 > $ fecs --ignore='\*\*/cli/\*\*'
 
-后续将会考虑支持类似 `Git` 方式的 `.gitignore` 文件来配置忽略规则。
+同时也可以使用 `.fecsignore` 文件来配置类似 `Git` 方式的 `.gitignore` 忽略规则。
 
 另外，需要同时检查多个目录时，可以这样：
 
