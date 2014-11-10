@@ -87,5 +87,11 @@
 
 ### 有没有集成到编辑器或 IDE 的支持？
 
-有计划，目前是 `联盟研发部` 的高工 `李玉北` 在开发相关的支持，计划支持 Sublime Text 2/3，WebStorm 和 VIM，目前正在开发针对 Sublime Text 2/3 的版本，见 <https://github.com/leeight/Baidu-FE-Code-Style>。
+有这个计划，`联盟研发部` 的高工 `李玉北` 正在开发相关的支持，未来将支持以下 IDE/Editor：
+
+ - VIM
+ - WebStorm
+ - [Sublime Text 2/3](https://github.com/leeight/Baidu-FE-Code-Style)
+
+ 目前正在开发 Sublime Text 2/3 的版本，见 <https://github.com/leeight/Baidu-FE-Code-Style>。
 
