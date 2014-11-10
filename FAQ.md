@@ -82,5 +82,10 @@
 
 > $ fecs --ignore='\*\*/cli/\*\*' --ignore='\*\*/foo.js'
 
-后续将会考虑支持类似 `Git` 方式的 `.gitignore` 文件来配置忽略规则。
+同时也可以使用 `.fecsignore` 文件来配置类似 `Git` 方式的 `.gitignore` 忽略规则。
+
+
+### 有没有集成到编辑器或 IDE 的支持？
+
+有计划，目前是 `联盟研发部` 的高工 `李玉北` 在开发相关的支持，计划支持 Sublime Text 2/3，WebStorm 和 VIM，目前正在开发针对 Sublime Text 2/3 的版本，见 < https://github.com/leeight/Baidu-FE-Code-Style>。
 
