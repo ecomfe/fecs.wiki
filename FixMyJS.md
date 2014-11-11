@@ -28,4 +28,4 @@ FixMyJS
 
 ### 注意事项
 
-由于修复后的代码生成使用 `escodegen`，它将忽略源码中的空行，因此格式化后的代码将会缺少原有的空行([相关讨论](https://github.com/jshint/fixmyjs/issues/105))，目前暂无解决方案，后续将由 `jformatter` 提供规则，根据相应规则为某些 statement 前或后增加空行的方式，以保证代码的可读性，目前社区有相应的实现：[esformatter](https://github.com/millermedeiros/esformatter)。
+由于修复后的代码生成使用 `escodegen`，它将忽略源码中的空行，因此格式化后的代码将会缺少原有的空行([相关讨论](https://github.com/jshint/fixmyjs/issues/105))，目前的解决方案是使用 `--safe` 参数放弃更多的修复，但保留源码空行。后续将由 `jformatter` 提供规则，根据相应规则为某些 statement 前或后增加空行的方式，以保证代码的可读性，目前社区有相应的实现：[esformatter](https://github.com/millermedeiros/esformatter)。
