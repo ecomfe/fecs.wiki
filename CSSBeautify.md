@@ -5,7 +5,7 @@ CSS Beautify
 
 ### 使用方式
 
-最常用的方式是直接调用`fecs format --type=css`，此时会递归的扫描当前目录下面的所有的 CSS 文件（默认已经忽略 node_modules, asset, dist, release, doc, dep 目录），然后依次调用 `cssbeautify` 和 `csscomb` 格式化得到的 CSS 文件，默认所有格式化后的文件按源目录结构保存在当前工作目录下的 `output` 目录中。
+最常用的方式是直接调用`fecs format --type=css`，此时会递归的扫描当前目录下面的所有的 CSS 文件（默认已经忽略 node_modules, bower_components 目录），然后依次调用 `cssbeautify` 和 `csscomb` 格式化得到的 CSS 文件，默认所有格式化后的文件按源目录结构保存在当前工作目录下的 `output` 目录中。
 
 如果想要忽略某些文件或目录，可以使用 `ignore` 参数执行，例如：
 
