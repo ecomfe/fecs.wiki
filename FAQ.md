@@ -12,7 +12,7 @@
 
 ### 格式化代码后空行丢失怎么办？
 
-由于修复后的代码生成使用 `escodegen`，它将忽略源码中的空行，因此格式化后的代码将会缺少原有的空行([相关讨论](https://github.com/jshint/fixmyjs/issues/105))，目前暂无解决方案，后续将由 `jformatter` 提供规则，根据相应规则为某些 statement 前或后增加空行的方式，以保证代码的可读性，目前社区有相应的实现：[esformatter](https://github.com/millermedeiros/esformatter)。
+由于修复后的代码生成使用 `escodegen`，它将忽略源码中的空行，因此格式化后的代码将会缺少原有的空行([相关讨论](https://github.com/jshint/fixmyjs/issues/105))，目前暂无解决方案，后续将由 `jformatter` 提供规则，根据相应规则为某些 statement 前或后增加空行的方式，以保证代码的可读性，~~目前社区有相应的实现：[esformatter](https://github.com/millermedeiros/esformatter)~~，目前已经使用 [esformatter](https://github.com/millermedeiros/esformatter) 作最后步骤的格式化。
 
 
 ### 如何忽略某个错误？
@@ -21,17 +21,19 @@
 
 #### 项目级别
 
-可以在项目根目录创建 `.eslintrc` 文件，配置项将会覆盖 `FECS` 的默认值。`FECS` 默认针对的是 Web 项目，对于 node 项目，需要更改的配置如下：
+可以在项目根目录创建 ~~`.eslintrc`~~ `.fecsrc` 文件，配置项将会覆盖 `FECS` 的默认值。`FECS` 默认针对的是 Web 项目，对于 node 项目，需要更改的配置如下：
 
-```
+```javascript
 {
-    "env": {
-        "node": true,
-        "browser": false
-    },
+    "eslint": {
+        "env": {
+            "node": true,
+            "browser": false
+        },
 
-    "rule": {
-        "no-console": 0
+        "rules": {
+            "no-console": 0
+        }
     }
 }
 ```
@@ -60,6 +62,35 @@
 //
 
 /* eslint-enable fecs-max-statements */
+```
+
+### 我的项目没有使用 AMD 方式，所以会出现一些全局变量，如何使代码通过检查？
+
+与上一个问题类似，在 `.fecsrc` 中使用 **globals** 字段配置，示例中假设要标识的全局变量名为 **nirvana**：
+
+```javascript
+{
+    "eslint": {
+        "env": {
+            "node": true,
+            "browser": false
+        },
+
+        "globals": {
+            "nirvana": true
+        },
+
+        "rules": {
+            "no-console": 0
+        }
+    }
+}
+```
+
+或者在文件中使用注释标识：
+
+```javascript
+/* globals nirvana */
 ```
 
 
