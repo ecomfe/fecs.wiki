@@ -121,9 +121,9 @@
 有这个计划，`联盟研发部` 的高工 `李玉北` 正在开发相关的支持，未来将支持以下 IDE/Editor：
 
  - [x] [VIM](https://github.com/hushicai/fecs.vim)
- - [ ] WebStorm
+ - [x] [WebStorm](https://github.com/leeight/Baidu-FE-Code-Style#webstorm)
  - [ ] Eclipse
  - [x] [Sublime Text 2/3](https://github.com/leeight/Baidu-FE-Code-Style)
 
- 目前正在开发 Sublime Text 2/3 的版本，见 <https://github.com/leeight/Baidu-FE-Code-Style>。
+ 目前正在计划开发 Eclipse 的版本。
 
