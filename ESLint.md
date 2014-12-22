@@ -42,17 +42,19 @@ ESLint
 
 #### 项目级别
 
-可以在项目根目录创建 `.eslintrc` 文件，配置项将会覆盖 `FECS` 的默认值。`FECS` 默认针对的是 Web 项目，对于 node 项目，需要更改的配置如下：
+可以在项目根目录创建 ~~`.eslintrc`~~ `.fecsrc` 文件，配置项将会覆盖 `FECS` 的默认值。`FECS` 默认针对的是 Web 项目，对于 node 项目，需要更改的配置如下：
 
-```
+```javascript
 {
-    "env": {
-        "node": true,
-        "browser": false
-    },
+    "eslint": {
+        "env": {
+            "node": true,
+            "browser": false
+        },
 
-    "rule": {
-        "no-console": 0
+        "rules": {
+            "no-console": 0
+        }
     }
 }
 ```
