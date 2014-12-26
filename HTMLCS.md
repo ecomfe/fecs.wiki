@@ -4,7 +4,7 @@ HTMLCS
 
 ### 使用方式
 
-最常用的方式就是直接调用`fecs`，此时会递归的扫描当前目录下面的所有的 JavaScript、CSS 和 HTML 文件（默认已经忽略 node_modules, bower_components 目录），然后依次调用 `htmlcs` 和 [htmlhint](https://github.com/yaniswang/HTMLHint) 检查得到的 CSS 文件。
+最常用的方式就是直接调用`fecs`，此时会递归的扫描当前目录下面的所有的 JavaScript、CSS 和 HTML 文件（默认已经忽略 node_modules, bower_components 目录），然后依次调用 `htmlcs` 和 [htmlhint](https://github.com/yaniswang/HTMLHint) 检查得到的 HTML 文件。
 
 如果想要忽略某些文件或目录，可以使用 `ignore` 参数执行，例如：
 
