@@ -29,16 +29,15 @@ CSSHint
 1. <https://github.com/ielgnaw/node-csshint/blob/master/lib/config.js>
 2. <https://github.com/ecomfe/fecs/blob/master/lib/css/csshint.json>
 
-由于部分规则无法实现，加上时间关系，目前对规范的覆盖率只有 60%，以下规则尚未实现：
+由于部分规则无法实现，加上时间关系，目前对规范的覆盖率只有 62%，以下规则尚未实现：
 
 - require-after-linebreak
-- require-newline
 - group-properties 
 - font-family-space-in-quotes, 
 - font-family-sort, 
 - unifying-font-family-case-sensitive
 
-以上六条实现之后将达到 72%。
+以上规则之后将达到 72%。
 
 如果想查看检查结果对应的规则名称，可以在执行时使用 `rule` 参数：
 
