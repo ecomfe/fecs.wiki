@@ -29,7 +29,9 @@ ESLint
 1. <http://eslint.org/docs/rules/>
 2. <https://github.com/ecomfe/fecs/blob/master/lib/js/eslint.json>
 
-由于部分规则 `ESLint` 未实现（如缩进的 `indent` 和 单 `var` 定义多个变量的 `disallow-multi-var`）或实现得太粗旷或有 Bug（如检查 `JSDoc3` 注释的 `valid-jsdoc`）等，我们在 `FECS` 作了修改版，此类规则在配置文件中的表现是多了 `fecs-` 前缀。如果想查看检查结果对应的规则名称，可以在执行时使用 `rule` 参数：
+由于部分规则 `ESLint` 未实现（如缩进的 `indent` 和 单 `var` 定义多个变量的 `disallow-multi-var`）或实现得太粗旷或有 Bug（如检查 `JSDoc3` 注释的 `valid-jsdoc`）等，我们在 `FECS` 作了修改版，此类规则在配置文件中的表现是多了 `fecs-` 前缀。
+
+如果想查看检查结果对应的规则名称，可以在执行时使用 `rule` 参数：
 
 > $ fecs --rule
 

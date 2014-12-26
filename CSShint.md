@@ -29,7 +29,7 @@ CSSHint
 1. <https://github.com/ielgnaw/node-csshint/blob/master/lib/config.js>
 2. <https://github.com/ecomfe/fecs/blob/master/lib/css/csshint.json>
 
-由于部分规则无法实现，加上时间关系，以下规则尚未实现：
+由于部分规则无法实现，加上时间关系，目前对规范的覆盖率只有 60%，以下规则尚未实现：
 
 - require-after-linebreak
 - require-newline
@@ -38,11 +38,22 @@ CSSHint
 - font-family-sort, 
 - unifying-font-family-case-sensitive
 
+以上六条实现之后将达到 72%。
+
+如果想查看检查结果对应的规则名称，可以在执行时使用 `rule` 参数：
+
 > $ fecs --rule
 
 
 ### 如何针对检查结果作修复
 
-`CSSHint` 大部分给出的是关于代码风格方面的问题，一般没有特殊情况的话，需要全部都修复掉。对于确实无法修复或有足够理由不作修复的，可以使用 `.csshintrc` 来覆盖默认的配置（CSSHint` 还未实现文件内注释方式的规则）。
+`CSSHint` 大部分给出的是关于代码风格方面的问题，一般没有特殊情况的话，需要全部都修复掉。对于确实无法修复或有足够理由不作修复的，可以使用 ~~`.csshintrc`~~ `.fecsrc` 来覆盖默认的配置（暂不支持文件内注释方式的规则）。
 
-对于大部分的问题，其实可以通过 [CSSBeautify](./CSSBeautify) 与 [CSScomb](./CSScomb) 来修复。
+```javascript
+{
+    "csshint": {
+        "min-font-size": 10
+    }
+}
+```
+后续将实现 `format` 命令来修复大部分代码风格上的问题。
