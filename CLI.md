@@ -37,6 +37,8 @@ FECS 命令参数
 |format|--|string|--|指定 `check` 命令的结果输出格式，支持 JSON，XML 与 HTML，打开 `silient` 时也不影响输出|
 |ignore|--|string|--|指定需要忽略的文件模式，多个模式可以使用多个 `--ignore` 指定|
 |lookup|--|boolean|false|是否考虑所有上级目录的配置|
+|maxerr|--|number|0|每个文件的最大错误数，默认为 0 表示不限制|
+|maxsize|--|number|0|每个文件的最大字节数，默认为 900K， 0 表示不限制|
 |reporter|--|string|--|指定 `reporter`，内置可选值只有 `baidu`，当包含 `/` 字符时从当前工作目录查找自定义的 `reporter` 实现，其它值按默认处理|
 |rule|--|boolean|false|是否在错误信息最后显示对应的校验规则名称|
 |silent|s|boolean|false|是否隐藏所有通过 `console.log` 输出的信息|
@@ -78,6 +80,8 @@ FECS 命令参数
 |help|h|boolean|false|显示帮助信息|
 |ignore|--|string|--|指定需要忽略的文件模式，多个模式可以使用多个 `--ignore` 指定|
 |lookup|--|boolean|false|是否考虑所有上级目录的配置|
+|maxerr|--|number|0|每个文件的最大错误数，默认为 0 表示不限制|
+|maxsize|--|number|0|每个文件的最大字节数，默认为 900K， 0 表示不限制|
 |output|o|string|./output|指定格式化后的输出目录|
 |reporter|--|string|--|指定 `reporter`，内置可选值只有 `baidu`，当包含 `/` 字符时从当前工作目录查找自定义的 `reporter` 实现，其它值按默认处理|
 |rule|--|boolean|false|是否在错误信息最后显示对应的校验规则名称|
