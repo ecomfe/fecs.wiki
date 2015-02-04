@@ -93,4 +93,4 @@ ESLint
 
 ### 更多配置方式
 
-<https://github.com/eslint/eslint/blob/master/docs/configuring/README.md>
+<http://eslint.org/docs/configuring/>
