@@ -132,3 +132,32 @@
 
  主要是由于检测到非当前文件定义的变量（全局变量），在确定不是拼写错误之后，只要把变量标识为 globals 即可，标识方法参考上面的 `如何忽略某个错误？`。由于 `eagle` 的限制，提交 `SVN` 的项目建议使用文件级别的忽略，`GIT` 的项目可以使用项目级别的配置。
 
+
+### 如何修复使用 `jQuery` 的 `DataTable` 插件的问题？
+
+比如下面的代码：
+
+```javascript```
+
+var table = $('foo').DataTable({});
+
+```
+
+根据规范，只允许构造函数的首字母大写。而对构造函数的调用，需要使用 `new` 操作符。因为上面的代码可以改成以下三种方式：
+
+```javascript
+    // 第一种方式，增加 new 操作符
+    // 注意不能在上面的代码中直接加 new，否则 new 的是 $
+    var el = $('foo');
+    var table = new el.DataTable({});
+
+    // 第二种方式
+    var DataTable = $('foo').DataTable;
+    var table = new DataTable({});
+
+
+    // 第二种方式
+    var dataTable = $('foo').DataTable
+    var table = dataTable({});
+
+```
