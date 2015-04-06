@@ -23,6 +23,8 @@ FECS 命令参数
 
 使用 [CSSHint](./CSSHint) 检查 `CSS` 代码的质量与风格。
 
+使用 [HTMLCS](./HTMLCS) 检查 `HTML` 代码的质量与风格。
+
 #### pattern
 
 指定 `glob` 风格的文件查找模式，默认为当前工作目录下的所有 `js/css/html`，也可以直接指定到具体的文件路径。
@@ -53,6 +55,7 @@ FECS 命令参数
 
 使用 [fixmyjs](./FixMyJS) 与 [jformatter](./JFormatter) 修复与格式化 `JavaScript` 代码。
 使用 [CSSBeautify](./CSSBeautify) 与 [CSScomb](./CSScomb) 修复与格式化 `CSS` 代码。
+使用 [HTMLCS](./HTMLCS) 修复与格式化 `HTML` 代码。
 
 ### options
 

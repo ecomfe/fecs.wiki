@@ -17,7 +17,7 @@ FECS 是基于 Node.js 的前端代码风格工具套件，包含对 JavaScript�
 | ------- | ------- | --- |
 |JavaScript|[eslint](./ESLint)|--|
 |CSS|[csshint](./CSSHint)|--|
-|HTML|htmlhint|暂未实现|
+|HTML|[htmlcs](./HTMLCS)|--|
 
 ### 代码格式化
 
@@ -29,7 +29,7 @@ FECS 是基于 Node.js 的前端代码风格工具套件，包含对 JavaScript�
 | ------- | ------- | --- |
 |JavaScript|[fixmyjs](./FixMyJS) 与 [jformatter](./JFormatter)|--|
 |CSS|[cssbeautify](./CSSBeautify) 与 [csscomb](./CSScomb)|--|
-|HTML|--|暂未实现|
+|HTML|[htmlcs](./HTMLCS)|--|
 
 ### 命令参数说明
 
