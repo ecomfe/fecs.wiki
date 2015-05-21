@@ -3,51 +3,397 @@
 
 ### JS RULE003 [强制] 使用 `4` 个空格做为一个缩进层级，不允许使用 `2` 个空格 或 `tab` 字符。
 
+这个问题通常发生在使用 `tab` 作为缩进，还有部分是由于前面的代码不恰当的换行或缩进影响的，具体需要使用 fecs 直接检查查看详细的错误信息。
+
+
+
 ### JS RULE007 [强制] `if / else / for / while / function / switch / do / try / catch / finally` 关键字后，必须有一个空格。
+
+这条说明是很清楚的，但是大多数 RD 同学碰到时可能不明白怎么修改，其实就是把以上关键字后加一个空格即可。
+
+
 
 ### JS RULE008 [强制] 在对象创建时，属性中的 `:` 之后必须有空格，`:` 之前不允许有空格。
 
+对象创建是指直接使用 `{` 和 `}` 创建的对象直接量，一般情况下，在 `:` 前是不允许有空格而在它之后是必须有空格的。特殊情况是当使用 `:` 作对象字段的对齐排版时，允许 `:` 前有空格。
+
+
+
 ### JS RULE015 [强制] 每行不得超过 `120` 个字符。
+
+除了很长的正则和 URL，这个只能通过添加适当的换行和缩进排版来修复。
+
+
 
 ### JS RULE016 [强制] 运算符处换行时，运算符必须在新行的行首。
 
+例如：
+
+```javascript
+if (thisIsALongExpressionForCodeDemoView &&
+    thisAnotherLogExpression
+)
+```
+
+需要改为
+
+```javascript
+if (thisIsALongExpressionForCodeDemoView
+    && thisAnotherLogExpression
+)
+```
+
+
+
 ### JS RULE024 [强制] `IIFE` 必须在函数表达式外添加 `(`，非 `IIFE` 不得在函数表达式外添加 `(`。
+`IIFE` 是指马上执行的函数表达式：
+
+```javascript
+var task = function () {
+    // Code
+    return result;
+}();
+
+var func = (function () {
+});
+
++function () {
+    // blablabla
+}();
+```
+
+必须改成：
+
+
+```javascript
+// good
+var task = (function () {
+   // Code
+   return result;
+})();
+
+var func = function () {
+};
+
+(function () {
+    // blablabla
+})();
+
+```
+
+
+
 
 ### JS RULE025 [强制] `变量` 使用 `Camel命名法`。
 
+使用其他语言的同学，可能习惯使用下划线作为命名中单词的分隔符：
+
+```javascript
+var foo_bar = true;
+```
+
+这里需要改成：
+
+```javascript
+var fooBar = true;
+```
+
+
+
 ### JS RULE029 [强制] `类` 使用 `Pascal命名法`。
+
+换言之，使用类的构建函数名，必须是大写字母开头。当调用了大写字母开头的函数或方法，但没有使用 `new` 操作符时，也是不允许的，即便结果正确。
+如果是因为使用了第三方的代码，如果加 `new` 不影响结果的正确性，可以参见 [FAQ](./FAQ) 中的 《如何修复使用 `jQuery` 的 `DataTable` 插件的问题？》，否则需要使用以下方式屏蔽该条规则：
+
+```javascript
+/* eslint-disable new-cap */
+```
+
+
+
 
 ### JS RULE030 [强制] 类的 `方法 / 属性` 使用 `Camel命名法`。
 
+- 部分情况同 《JS RULE029 [强制] `类` 使用 `Pascal命名法`》。
+
+- 如果方法属性命名是受 RD 接口影响，需要使用以下方式处理：
+
+```javascript
+/* eslint-disable fecs-camelcase */
+// 这里是你的代码
+/* eslint-enable fecs-camelcase */
+```
+
+- 如果习惯使用 `_` 前缀标识私有属性或方法，则需要增加 `@private` 来避免检查：
+
+```javascript
+/**
+ * 类描述
+ *
+ * @class
+ * @extends Developer
+ */
+var Fronteer = function () {
+    Developer.call(this);
+
+    /**
+     * 属性描述
+     *
+     * @type {string}
+     * @private
+     */
+    this._level = 'T12';
+
+    // constructor body
+};
+util.inherits(Fronteer, Developer);
+
+/**
+ * 方法描述
+ *
+ * @private
+ * @return {string} 返回值描述
+ */
+Fronteer.prototype._getLevel = function () {
+};
+```
+
 ### JS RULE044 [强制] 对于基本类型 {string}, {number}, {boolean}，首字母必须小写。
+
+意思是除了 String/Number/Boolean 类型的首字母小写，其它类型都大写，如：{Array}，{Date}，{Function}，{Object}，{RegExp}。
+
+
+
 
 ### JS RULE045 [强制] 文件顶部必须包含文件注释，用 `@file` 标识文件说明。
 
+在文件开始，必须使用 `@file` 对当前文件作注释：
+
+```javascript
+/**
+ * @file 介绍当前文件的说明
+ * @author name<email>
+ */
+```
+
+
+
+
 ### JS RULE052 [强制] 函数/方法注释必须包含函数说明，有参数和返回值时必须使用注释标识。
+
+这种情况通常是漏了某些参数或返回值的注释，可以通过本地运行 `fecs` 看具体的信息。
+对于 Object 类型的参数（比如写配置项时，假设叫 `options`），想对参数对象的各个字段作注释时，首先不能漏了参数名（options）的注释，然后对于各个字段注释，需要带上 `options.` 作前缀：
+
+```javascript
+/**
+ * 初始化
+ *
+ * @param {Object} options 配置项
+ * @param {boolean} options.disabled 控件的不可用状态
+ * @param {(string | HTMLElement)} options.main 控件渲染容器
+ * @param {(string | HTMLElement)} options.target 计算弹出层相对位置的目标对象
+ * @param {string} options.prefix 控件class前缀，同时将作为main的class之一
+ * @param {number} options.index 默认激活的标签索引
+ */
+
+```
+
+
 
 ### JS RULE053 [强制] 参数和返回值注释必须包含类型信息和说明。
 
+错误的注释：
+
+```javascript
+/**
+* blablabla
+*
+* @param foo
+* @param bar
+*/
+```
+
+需要加上参数类型和说明
+
+```javascript
+/**
+* blablabla
+*
+* @param {number} foo 这是 foo 的说明
+* @param {boolean} bar 这是 bar 的说明
+*/
+```
+
+
+
+
 ### JS RULE070 [强制] 变量在使用前必须通过 `var` 定义。
+
+这是因为使用了非当前文件内定义的全局变量，或者是定义时漏写 `var` 的变量。
+
+
+
+- 使用了 AMD 的项目，应该通过配置 shim 来把非 AMD 模块伪装成 AMD 模块 require。
+
+- 未使用 AMD 的项目，可以把该变量标识为 globals：
+
+```javascript
+/* globals foo */
+```
+
+
+- 还有一种错误的写法导致出现的全局变量：
+
+```javascript
+var foo = bar = true;
+```
+
+正确写法应该是：
+
+```javascript
+var foo = true;
+var bar = foo;
+```
+
+
+
 
 ### JS RULE071 [强制] 每个 `var` 只能声明一个变量。
 
+```javascript
+var foo = true,
+    bar = false;
+```
+
+需要改为：
+
+```javascript
+var foo = true;
+var bar = false;
+```
+
+
+
+
 ### JS RULE072 [强制] 变量必须 `即用即声明`，不得在函数或其它形式的代码块起始位置统一声明所有变量。
+
+```javascript
+var foo = function () {
+    bar();
+}
+
+var bar = function () {
+    // blablabla
+}
+```
+
+这种代码的报错主要是因为 bar 的调用在定义之前所致。解决的办法很简单，把 bar 的定义提前：
+
+
+```javascript
+var bar = function () {
+    // blablabla
+}
+
+var foo = function () {
+    bar();
+}
+```
+
+也可以把 bar 改成函数声明：
+
+```javascript
+var foo = function () {
+    bar();
+}
+
+function bar() {
+    // blablabla
+}
+```
+
+
+
+
 
 ### JS RULE073 [强制] 在 Equality Expression 中使用类型严格的 `===`。仅当判断 null 或 undefined 时，允许使用 `== null`。
 
+当判断 foo 为 null 或 undefined 时，使用 `foo == null`，不是 `foo == undefined`。
+
+
+
 ### JS RULE086 [强制] 使用 `parseInt` 时，必须指定进制。
+
+其实就是为 `parseInt` 指定第二个参数：
+
+
+```javascript
+// bad
+parseInt(str);
+
+// good
+parseInt(str, 10);
+```
+
+主要是防止低级浏览器中的 `0` 开头的字符默认识别为 8 进制问题：
+
+```javascript
+parseInt('010'); // 8
+parseInt('010', 10); // 10
+```
+
+
+
 
 ### JS RULE089 [强制] 字符串开头和结束使用单引号 `'`。
 
-### JS RULE093 [强制] 对象创建时，如果一个对象的所有 `属性` 均可以不添加引号，则所有 `属性` 不得添加引号。
+单引号输入时可以少按一个 `Shift` 键，而在拼写 HTML 字符串时，还可以保留 HTML 属性中的双引号，避免使用 `\` 转义嵌套的双引号。
 
+```javascript
+var foo = 'bar';
+```
+
+
+
+### JS RULE093 [强制] 对象创建时，如果一个对象的所有 `属性` 均可以不添加引号，则所有 `属性` 不得添加引号。
 ### JS RULE094 [强制] 对象创建时，如果任何一个 `属性` 需要添加引号，则所有 `属性` 必须添加 `'`。
 
-### JS RULE997 [建议] 可能会导致代码质量下降的问题。（%s）
+这两个问题通常和《JS RULE030 [强制] 类的 `方法 / 属性` 使用 `Camel命名法`》相关。
+
+当属性中使用下划线时，不需要添加双引号，但是此时会报 030 的问题。正确的做法是除非有某一属性名出现关键字或非字母数字和 `$`、`_` 之外字符时，可以全部添加引号，否则不允许使用引号。
+
+```javascript
+// 不允许添加引号
+var foo = {
+    'bar': true,
+    'baz': false
+};
+```
+
+```javascript
+// 必须全部添加引号
+var foo = {
+    'bar': true,
+    'foo-baz': false
+};
+```
+
+
+
+
 
 ### JS RULE998 [强制] 存在兼容性问题或运行时错误。（%s）
 
+从 Cooder 或 eagle 报的描述中，%s 没有替换为具体的错误信息，所以需要本地运行 `fecs` 来获取详细的信息再作修改。
+
+
+
+
 ### JS RULE999 [强制] 语法错误。（%s）
+
+和 RULE998 问题一样，需要本地运行 `fecs` 来获取详细的信息再作修改。
+
+
 
 ### 其他
 
