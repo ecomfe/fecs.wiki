@@ -212,22 +212,22 @@ Fronteer.prototype._getLevel = function () {
 
 ```javascript
 /**
-* blablabla
-*
-* @param foo
-* @param bar
-*/
+ * blablabla
+ *
+ * @param foo
+ * @param bar
+ */
 ```
 
 需要加上参数类型和说明
 
 ```javascript
 /**
-* blablabla
-*
-* @param {number} foo 这是 foo 的说明
-* @param {boolean} bar 这是 bar 的说明
-*/
+ * blablabla
+ *
+ * @param {number} foo 这是 foo 的说明
+ * @param {boolean} bar 这是 bar 的说明
+ */
 ```
 
 
