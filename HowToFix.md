@@ -411,6 +411,6 @@ var foo = {
 
 - 在文件头部使用 `/* linter-disable ruleName */` 来屏蔽对应的规则。其中，JavaScript、CSS 和 HTML 文件分别对应的 linter 为 eslint、csshint 和 htmlcs。
 
-- 如果只需要对指定代码块作规则屏蔽，可以代码块结束后使用 `/* linter-enable ruleName */`。
+- 如果只需要对指定代码块作规则屏蔽，可以在代码块结束后使用 `/* linter-enable ruleName */` 来恢复规则检查。
 
 注意：在 CSS 与 HTML 中，当省略 ruleName 时，意味着关闭对当前文件的检查，但 ruleName 不存在时，则忽略该条设置。
