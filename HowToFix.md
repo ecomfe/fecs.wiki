@@ -1,6 +1,8 @@
 常见错误修复
 --------
 
+## JavsScript
+
 ### JS RULE003 [强制] 使用 `4` 个空格做为一个缩进层级，不允许使用 `2` 个空格 或 `tab` 字符。
 
 这个问题通常发生在使用 `tab` 作为缩进，还有部分是由于前面出现的代码中有不恰当的换行或缩进影响的，具体需要使用 `fecs` 直接检查查看详细的错误信息。
@@ -423,6 +425,7 @@ var foo = {
 和 RULE998 问题一样，需要本地运行 `fecs` 来获取详细的信息再作修改。
 
 
+## HTML
 
 
 ### HTML RULE012 [强制] 对 `HTML5` 中规定允许省略的闭合标签，不允许省略闭合标签。
@@ -466,8 +469,56 @@ var foo = {
 
 - `meta` 或 `title` 标签位置不正确，规范明确要求了 `meta` 作为 `head` 的第一个直接子元素，且 `title` 紧随其后
 
+这两条字面上很好理解，要求 `head` 中第一个子元素为指定字符编码的 `meta` 标签，紧随其后是 `title` 标签。
+常见的不规范情况包括：
 
-### 其他
+- meta标签未使用精简形式
+
+    精简形式：
+    ```html
+    <meta charset="UTF-8">
+    ````
+
+    非精简形式（不符规范）：
+    ````html
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    ````
+
+- `meta` 或 `title` 标签位置不正确，规范明确要求了 `meta` 作为 `head` 的第一个直接子元素，且 `title` 紧随其后
+
+
+## CSS
+
+### CSS RULE002 [强制] 使用 `4` 个空格做为一个缩进层级，不允许使用 `2` 个空格 或 `tab` 字符。
+### CSS RULE046 [强制] 带私有前缀的属性由长到短排列，按冒号位置对齐。
+
+这两条规则看起来似乎有点矛盾，`RULE002` 说要使用 `4` 个空格作为缩进，而 `RULE046` 又说带私有前缀的属性要按长短排列，按冒号的位置来对齐。意思就是带私有前缀的属性可以不使用 `4` 个空格来作为缩进层级。那么关键词就是 **`私有前缀`** 了。但是有时候我们会发现我写的是按照规范来的，为什么还给我报错，而且报的错并不是 `RULE002` 和 `RULE046`。我们来看如下示例：
+
+	.ani {
+	    -webkit-animation: spin 2s infinite linear;
+	       -moz-animation: spin 2s infinite linear;
+	        -ms-animation: spin 2s infinite linear;
+	         -o-animation: spin 2s infinite linear;
+	            animation: spin 2s infinite linear;
+	    color: #fff;
+	}
+
+可以看到这段代码是完全符合 `RULE002` 和 `RULE046` 的，但是用 `fecs` 来检测一样会报错出来。
+fecs 执行结果如下：
+	
+	fecs  INFO test.css (2 messages)
+	fecs ERROR → line   4, col   9, rule 998: [强制] 存在兼容性问题或运行时错误。（Current property `-ms-animation` is not existed）	(property-not-existed)
+	fecs ERROR → line   5, col  10, rule 998: [强制] 存在兼容性问题或运行时错误。（Current property `-o-animation` is not existed）	(property-not-existed)
+
+信息很明确，我们就知道了其实是 `-ms-animation` 和 `-o-animation` 这两个属性不存在导致的。那么问题就来了，如果判断一个带私有前缀的属性是否存在呢。。
+在工具中，存放带私有前缀的属性的代码在 [这里](https://github.com/ielgnaw/node-csshint/blob/master/lib/prefixes.js)。web 技术发展这么快，各个浏览器厂商也会时不时更新自己产品的实现，当然也包括对一些 css 属性的支持等等。因此，这个文件内容也不是一成不变的，也是会时常更新的。如果万一更新得不及时导致代码报错，那么你可以使用行内注释把这两条规则注释掉 `/* csshint-disable block-indent vendor-prefixes-sort */`，但是这样写的话，当前你的这个文件就不会得到这两个规则的检测了。因此更好的方式是你提 issue 然后我们更新属性的集合。
+
+### CSS RULE013 [建议] 如无必要，不得为 `id`、`class` 选择器添加类型选择器进行限定。
+
+这条规则其实没什么好说的，只是很多人觉得很严格，如果的确是需要加上限定的话，那么就使用 `/* csshint-disable disallow-overqualified-elements */` 把这条规则注释掉。
+
+
+## 其他
 
 当错误超出以上范围，并且认为不需要修复代码，可按以下步骤处理：
 
