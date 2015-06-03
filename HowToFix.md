@@ -505,17 +505,14 @@ var foo = {
 
 可以看到这段代码是完全符合 `RULE002` 和 `RULE046` 的，但是用 `fecs` 来检测一样会报错出来。
 fecs 执行结果如下：
-	
+
 	fecs  INFO test.css (2 messages)
 	fecs ERROR → line   4, col   9, rule 998: [强制] 存在兼容性问题或运行时错误。（Current property `-ms-animation` is not existed）	(property-not-existed)
 	fecs ERROR → line   5, col  10, rule 998: [强制] 存在兼容性问题或运行时错误。（Current property `-o-animation` is not existed）	(property-not-existed)
 
-信息很明确，我们就知道了其实是 `-ms-animation` 和 `-o-animation` 这两个属性不存在导致的。那么问题就来了，如果判断一个带私有前缀的属性是否存在呢。。
-在工具中，存放带私有前缀的属性的代码在 [这里](https://github.com/ielgnaw/node-csshint/blob/master/lib/prefixes.js)。web 技术发展这么快，各个浏览器厂商也会时不时更新自己产品的实现，当然也包括对一些 css 属性的支持等等。因此，这个文件内容也不是一成不变的，也是会时常更新的。如果万一更新得不及时导致代码报错，那么你可以使用行内注释把这两条规则注释掉 `/* csshint-disable block-indent vendor-prefixes-sort */`，但是这样写的话，当前你的这个文件就不会得到这两个规则的检测了。因此更好的方式是你提 issue 然后我们更新属性的集合。
+信息很明确，我们就知道了其实是 `-ms-animation` 和 `-o-animation` 这两个属性不存在导致的。那么问题就来了，如何判断一个带私有前缀的属性是否存在呢？
 
-### CSS RULE013 [建议] 如无必要，不得为 `id`、`class` 选择器添加类型选择器进行限定。
-
-这条规则其实没什么好说的，只是很多人觉得很严格，如果的确是需要加上限定的话，那么就使用 `/* csshint-disable disallow-overqualified-elements */` 把这条规则注释掉。
+在工具中，存放带私有前缀的属性的代码在 [这里](https://github.com/ielgnaw/node-csshint/blob/master/lib/prefixes.js)。web 技术发展这么快，各个浏览器厂商也会时不时更新自己产品的实现，当然也包括对一些 `CSS` 属性的支持等等。因此，这个文件内容也不是一成不变的，也是会时常更新的。如果万一更新得不及时导致代码报错，那么你可以使用行内注释把这两条规则注释掉 `/* csshint-disable block-indent vendor-prefixes-sort */`，但是这样写的话，当前你的这个文件就不会得到这两个规则的检测了。因此更好的方式是你提 issue 然后我们更新属性的集合。
 
 
 ## 其他
