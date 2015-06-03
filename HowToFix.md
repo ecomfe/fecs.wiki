@@ -142,6 +142,16 @@ var fooBar = true;
 // 这里是你的代码
 /* eslint-enable fecs-camelcase */
 ```
+- 如果有固定的模式，比如都以 `api_` 开头，可以这样配置：
+
+```javascript
+/* eslint fecs-camelcase: [2, {ignore: ["/^api_/"]}] */
+ajax.send({
+    api_site: 'baidu',
+    api_key: 'djk13-liwfu-bstdj'
+});
+```
+ 其中 ignore 的取值是字符串数组，字符串以 `/` 开始和结束时，将按正则字符匹配处理。
 
 - 如果习惯使用 `_` 前缀标识私有属性或方法，则需要增加 `@private` 来避免检查：
 
