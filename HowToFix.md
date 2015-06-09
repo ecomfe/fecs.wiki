@@ -487,13 +487,13 @@ var foo = {
 - `meta` 或 `title` 标签位置不正确，规范明确要求了 `meta` 作为 `head` 的第一个直接子元素，且 `title` 紧随其后
 
 
-### HTML998 [强制] 存在兼容性问题或运行时错误。
+### HTML998 [强制] 存在兼容性问题或运行时错误（%s）。
 
-这条rule包含两种情况，`attr-unsafe-chars`及`id-class-ad-disabled`，因为EE尚未展示错误报告的详细信息，所以这两者目前无法根据错误报告区分。
+这条 rule 包含两种情况，`attr-unsafe-chars` 及 `id-class-ad-disabled`，因为系统尚未展示错误报告的详细信息，所以这两者目前无法根据错误信息区分。
 
 - 前者不允许在元素属性值中使用不安全字符，具体为`/[\u0000-\u001f\u007f-\u009f\u00ad\u0600-\u0604\u070f\u17b4\u17b5\u200c-\u200f\u2028-\u202f\u2060-\u206f\ufeff\ufff0-\uffff]/`。
 
-- 后者不允许在id或class的值中使用`ad`。（ad通过`-`或`_`与其他字符分隔开，形如：`ad-`, `xx-ad-xx`, `xx-ad`, `ad_`, `xx_ad_xx`, `xx_ad`）
+- 后者不允许在 `id` 或 `class` 的值中使用 `ad`（`ad` 通过`-`或`_`与其他字符分隔开，形如：`ad-`, `xx-ad-xx`, `xx-ad`, `ad_`, `xx_ad_xx`, `xx_ad`），否则很大可能会被广告插件过滤。
 
 ## CSS
 
@@ -536,3 +536,46 @@ fecs 执行结果如下：
 - 如果只需要对指定代码块作规则屏蔽，可以在代码块结束后使用 `/* linter-enable ruleName */` 来恢复规则检查。
 
 注意：在 CSS 与 HTML 中，当省略 ruleName 时，意味着关闭对当前文件的检查，但 ruleName 不存在时，则忽略该条设置。
+
+## 自动豁免
+
+自动豁免主要是指在 `eagle` 中自动跳过检查，分为目录、第三方和文件名三种方式。
+
+### 目录豁免
+
+被检查代码是压缩或编译后的代码、第三方类库、mock 数据或测试文件等，可以归类放置于以下目录内：
+
+    + test tests
+    + dist output
+    + dep third_party thirdsrc
+    + mock mocks mockup mockups
+    + demo
+    + tool tools
+    + doc docs
+    + node_modules bower_components
+
+### 第三方类库豁免
+
+以下匹配的第三方类库会自动豁免：
+
+    + jquery(\..+)?\.(js|css)$
+    + tangram.js echarts.js esl.js
+    + angular.js backbone.js ember.js knockout.js
+    + bootstrap.js
+    + yui.js
+    + zepto.js
+    + when.js
+    + moment.js
+    + html5shiv.js
+    + typo.css
+
+
+### 文件名后缀
+
+对于识别为压缩后文件或模板文件的后缀自动豁免：
+
+    + *.min.js, *.m.js
+    + *.min.css, *.m.css
+    + *.min.html, *.m.html, *.tpl.html
+
+
