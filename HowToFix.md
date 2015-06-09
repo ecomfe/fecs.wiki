@@ -545,37 +545,37 @@ fecs 执行结果如下：
 
 被检查代码是压缩或编译后的代码、第三方类库、mock 数据或测试文件等，可以归类放置于以下目录内：
 
-    + test tests
-    + dist output
-    + dep third_party thirdsrc
-    + mock mocks mockup mockups
-    + demo
-    + tool tools
-    + doc docs
-    + node_modules bower_components
++ test tests
++ dist output
++ dep third_party thirdsrc
++ mock mocks mockup mockups
++ demo
++ tool tools
++ doc docs
++ node_modules bower_components
 
 ### 第三方类库豁免
 
 以下匹配的第三方类库会自动豁免：
 
-    + jquery(\..+)?\.(js|css)$
-    + tangram.js echarts.js esl.js
-    + angular.js backbone.js ember.js knockout.js
-    + bootstrap.js
-    + yui.js
-    + zepto.js
-    + when.js
-    + moment.js
-    + html5shiv.js
-    + typo.css
++ jquery(\..+)?\.(js|css)$
++ tangram.js echarts.js esl.js
++ angular.js backbone.js ember.js knockout.js
++ bootstrap.js
++ yui.js
++ zepto.js
++ when.js
++ moment.js
++ html5shiv.js
++ typo.css
 
 
 ### 文件名后缀
 
 对于识别为压缩后文件或模板文件的后缀自动豁免：
 
-    + *.min.js, *.m.js
-    + *.min.css, *.m.css
-    + *.min.html, *.m.html, *.tpl.html
++ *.min.js, *.m.js
++ *.min.css, *.m.css
++ *.min.html, *.m.html, *.tpl.html
 
 
