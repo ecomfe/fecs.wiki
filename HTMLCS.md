@@ -26,8 +26,8 @@ HTMLCS
 
 ### 默认规则
 
-1. <https://github.com/ecomfe/fecs/blob/master/lib/html/htmlcs.json>
-2. <https://github.com/ecomfe/fecs/blob/master/lib/html/htmlhint.json>
+1. <https://github.com/ecomfe/htmlcs/blob/master/lib/default/htmlcsrc.json>
+2. <https://github.com/ecomfe/fecs/blob/master/lib/html/htmlcs.json>
 
 由于部分规则无法实现，加上时间关系，目前对规范的覆盖率只有 55%。
 
