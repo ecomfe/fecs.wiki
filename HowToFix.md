@@ -487,6 +487,14 @@ var foo = {
 - `meta` 或 `title` 标签位置不正确，规范明确要求了 `meta` 作为 `head` 的第一个直接子元素，且 `title` 紧随其后
 
 
+### HTML998 [强制] 存在兼容性问题或运行时错误。
+
+这条rule包含两种情况，`attr-unsafe-chars`及`id-class-ad-disabled`，因为EE尚未展示错误报告的详细信息，所以这两者目前无法根据错误报告区分。
+
+前者不允许在元素属性值中使用不安全字符，具体为/[\u0000-\u001f\u007f-\u009f\u00ad\u0600-\u0604\u070f\u17b4\u17b5\u200c-\u200f\u2028-\u202f\u2060-\u206f\ufeff\ufff0-\uffff]/
+
+后者不允许在id或class的值中使用`ad`。（ad通过`-`或`_`与其他字符分隔开，形如：`ad-`, `xx-ad-xx`, `xx-ad`, `ad_`, `xx_ad_xx`, `xx_ad`）
+
 ## CSS
 
 ### CSS RULE002 [强制] 使用 `4` 个空格做为一个缩进层级，不允许使用 `2` 个空格 或 `tab` 字符。
