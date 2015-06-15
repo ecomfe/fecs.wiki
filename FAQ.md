@@ -183,3 +183,18 @@ var table = $('foo').DataTable({});
 - 对于 **CSS** 文件，如果使用了针对 **IE** 的 `expression`，虽然没有语法错误，但是由于 `csscomb` 使用的 `gonzales-pe` 的限制，也会导致格式化出错从而看不到效果。
 
 
+### 没有外网权限的开发机怎么安装 `fecs`？
+
+- 首先需要通过 `jumbo` 安装 `nodejs`：
+
+> $ jumbo install nodejs
+
+建议安装 `0.10.0` 以上版本的。
+
+- 再以指定 `registry` 的方式安装 `fecs`：
+
+> $ npm i -g fecs --registry=http://http://npm.internal.baidu.com
+
+如果安装失败，建议多尝试几次。
+
+
