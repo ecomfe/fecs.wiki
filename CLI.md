@@ -66,6 +66,7 @@ FECS 命令参数
 |ignore|--|string|--|指定需要忽略的文件模式，多个模式可以使用多个 `--ignore` 指定|
 |lookup|--|boolean|false|是否考虑所有上级目录的配置|
 |output|o|string|./output|指定格式化后的输出目录|
+|replace|--|boolean|false|指定格式化后是否替换原文件|
 |safe|s|string|medium|low -> medium -> high 三个级别对 `JavaScript` 作格式化，越往右对源码的改变越少|
 |silent|s|boolean|false|是否隐藏所有通过 `console.log` 输出的信息|
 |stream|--|boolean|false|是否使用 `process.stdin` 作为输入|
@@ -86,6 +87,7 @@ FECS 命令参数
 |maxerr|--|number|0|每个文件的最大错误数，默认为 0 表示不限制|
 |maxsize|--|number|0|每个文件的最大字节数，默认为 900K， 0 表示不限制|
 |output|o|string|./output|指定格式化后的输出目录|
+|replace|--|boolean|false|指定格式化后是否替换原文件|
 |reporter|--|string|--|指定 `reporter`，内置可选值只有 `baidu`，当包含 `/` 字符时从当前工作目录查找自定义的 `reporter` 实现，其它值按默认处理|
 |rule|--|boolean|false|是否在错误信息最后显示对应的校验规则名称|
 |safe|s|string|medium|low -> medium -> high 三个级别对 `JavaScript` 作格式化，越往右对源码的改变越少|
