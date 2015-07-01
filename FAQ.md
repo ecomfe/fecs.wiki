@@ -127,6 +127,7 @@
  - [x] [WebStorm](https://github.com/leeight/Baidu-FE-Code-Style#webstorm)
  - [ ] Eclipse
  - [x] [Sublime Text 2/3](https://github.com/leeight/Baidu-FE-Code-Style)
+ - [x] [Visual Studio Code](https://github.com/21paradox/fecs-visual-studio-code)
 
  目前正在计划开发 Eclipse 的版本。
 
