@@ -1,6 +1,6 @@
 CSSHint
 -------------
-`FECS` 对 `CSS` 的检查是基于 `百度复合搜索部王磊` 专门针对我们的 [CSS 编码规范](https://github.com/ecomfe/spec/blob/master/css-style-guide.md) 打造的 [CSSHint](https://github.com/ielgnaw/node-csshint)。
+`FECS` 对 `CSS` 的检查是基于 `EFE 团队王磊` 专门针对我们的 [CSS 编码规范](https://github.com/ecomfe/spec/blob/master/css-style-guide.md) 打造的 [CSSHint](https://github.com/ecomfe/node-csshint)。
 
 ### 使用方式
 
@@ -26,7 +26,7 @@ CSSHint
 
 ### 默认规则
 
-1. <https://github.com/ielgnaw/node-csshint/blob/master/lib/config.js>
+1. <https://github.com/ecomfe/node-csshint/blob/master/lib/config.js>
 2. <https://github.com/ecomfe/fecs/blob/master/lib/css/csshint.json>
 
 由于部分规则无法实现，加上时间关系，目前对规范的覆盖率只有 62%，以下规则尚未实现：

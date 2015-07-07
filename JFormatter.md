@@ -1,7 +1,7 @@
 JFormatter
 -------------
 
-`FECS` 对 `JavaScript` 的修复是基于 `百度复合搜索部邵帅` 专门针对我们的 [JavaScript 编码规范](https://github.com/ecomfe/spec/blob/master/javascript-style-guide.md) 打造的 [jformatter](https://github.com/ishowshao/jformatter) 和 `JSHint` 团队的 [fixmyjs](https://github.com/jshint/fixmyjs)，最后使用 [esformatter](https://github.com/millermedeiros/esformatter) 作空格和换行方面的格式化。
+`FECS` 对 `JavaScript` 的修复是基于 `EFE 团队邵帅` 专门针对我们的 [JavaScript 编码规范](https://github.com/ecomfe/spec/blob/master/javascript-style-guide.md) 打造的 [jformatter](https://github.com/ecomfe/jformatter) 和 `JSHint` 团队的 [fixmyjs](https://github.com/jshint/fixmyjs)，最后使用 [esformatter](https://github.com/millermedeiros/esformatter) 作空格和换行方面的格式化。
 
 ### 使用方式
 
@@ -19,7 +19,7 @@ JFormatter
 
 ### 默认规则
 
-1. <https://github.com/ishowshao/jformatter/blob/master/.jformatterrc>
+1. <https://github.com/ecomfe/jformatter/blob/master/.jformatterrc>
 2. <https://github.com/ecomfe/fecs/blob/master/lib/js/jformatter.json>
 
 ### 注意事项

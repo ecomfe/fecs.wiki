@@ -1,6 +1,6 @@
 HTMLCS
 -------------
-`FECS` 对 `HTML` 的检查是基于 `百度复合搜索部杨寒星` 专门针对我们的 [HTML 编码规范](https://github.com/ecomfe/spec/blob/master/html-style-guide.md) 打造的 [htmlcs](https://github.com/ecomfe/htmlcs)。
+`FECS` 对 `HTML` 的检查是基于 `EFE 团队杨寒星` 专门针对我们的 [HTML 编码规范](https://github.com/ecomfe/spec/blob/master/html-style-guide.md) 打造的 [htmlcs](https://github.com/ecomfe/htmlcs)。
 
 ### 使用方式
 
