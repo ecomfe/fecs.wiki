@@ -37,7 +37,102 @@ var html = [
 ### JS RULE015 [强制] 每行不得超过 `120` 个字符。
 
 除了很长的正则和 URL，这个只能通过添加适当的换行和缩进排版来修复。
-对于超长的正则和 URL 导致的问题，可以通过注释来屏蔽：
+
+- 对于参数超长的，必须在 `(` 后和 `)` 前换行，`)` 的缩进跟 `(` 所在行对齐：
+
+```javascript
+// bad
+var longFunctionNameHereForTest = function (firstParamForTest, secondParamForTest, thirdParamForTest, fourthParamForTest, fifthParamForTest, sixthParamForTest) {
+};
+
+// bad
+var longFunctionNameHereForTest = function (
+                                            firstParamForTest, secondParamForTest, thirdParamForTest, fourthParamForTest, fifthParamForTest, sixthParamForTest) {
+};
+
+
+// good
+var longFunctionNameHereForTest = function (
+    firstParamForTest, secondParamForTest, thirdParamForTest,
+    fourthParamForTest, fifthParamForTest, sixthParamForTest
+) {
+};
+
+// good
+var longFunctionNameHereForTest = function (
+    firstParamForTest,
+    secondParamForTest,
+    thirdParamForTest,
+    fourthParamForTest,
+    fifthParamForTest,
+    sixthParamForTest,
+    seventhParamForTest
+) {
+};
+
+```
+
+- 数组项导致的超长也是同样的处理方式。
+
+- 对于 HTML 字符拼接导致超长的，可参考 HTML 标签嵌套方式对齐：
+
+```javascript
+// bad
+var html = '<div class="class-for-block"><ul class="class-for-ul"><li><a href="http://www.domain.com/path/to/page/one/"></a></li><li><a href="http://www.domain.com/path/to/page/two/"></a></li></ul></div>';
+
+
+// bad (jsx)
+var html = <div class="class-for-block"><ul class="class-for-ul"><li><a href="http://www.domain.com/path/to/page/one/"></a></li><li><a href="http://www.domain.com/path/to/page/two/"></a></li></ul></div>;
+
+
+// good
+var html = ''
+    + '<div class="class-for-block">'
+    +   '<ul class="class-for-ul">'
+    +       '<li><a href="http://www.domain.com/path/to/page/one/"></a></li>'
+    +       '<li><a href="http://www.domain.com/path/to/page/two/"></a></li>'
+    +   '</ul>'
+    + '</div>';
+
+// good
+var html = ''
+    + '<div class="class-for-block">'
+    +   '<ul class="class-for-ul">'
+    +       '<li>'
+    +           '<a href="http://www.domain.com/path/to/page/one/"></a>'
+    +       '</li>'
+    +       '<li>'
+    +           '<a href="http://www.domain.com/path/to/page/two/"></a>'
+    +       '</li>'
+    +   '</ul>'
+    + '</div>';
+
+
+// good (jsx)
+var html =
+    <div class="class-for-block">
+        <ul class="class-for-ul">
+            <li><a href="http://www.domain.com/path/to/page/one/"></a></li>
+            <li><a href="http://www.domain.com/path/to/page/two/"></a></li>
+        </ul>
+    </div>;
+
+// good (jsx)
+var html =
+    <div class="class-for-block">
+        <ul class="class-for-ul">
+            <li>
+                <a href="http://www.domain.com/path/to/page/one/"></a>
+            </li>
+            <li>
+                <a href="http://www.domain.com/path/to/page/two/"></a>
+            </li>
+        </ul>
+    </div>;
+
+```
+
+- 对于超长的正则和 URL 导致的问题，可以通过注释来屏蔽：
 
 ```javascript
 /* eslint-disable max-len */
