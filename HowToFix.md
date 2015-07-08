@@ -82,7 +82,7 @@ var html = '<div class="class-for-block"><ul class="class-for-ul"><li><a href="h
 
 
 // bad (jsx)
-var html = <div class="class-for-block"><ul class="class-for-ul"><li><a href="http://www.domain.com/path/to/page/one/"></a></li><li><a href="http://www.domain.com/path/to/page/two/"></a></li></ul></div>;
+var html = <div className="class-for-block"><ul className="class-for-ul"><li><a href="http://www.domain.com/path/to/page/one/"></a></li><li><a href="http://www.domain.com/path/to/page/two/"></a></li></ul></div>;
 
 
 // good
@@ -109,18 +109,19 @@ var html = ''
 
 
 // good (jsx)
-var html =
-    <div class="class-for-block">
-        <ul class="class-for-ul">
+var html = (
+    <div className="class-for-block">
+        <ul className="class-for-ul">
             <li><a href="http://www.domain.com/path/to/page/one/"></a></li>
             <li><a href="http://www.domain.com/path/to/page/two/"></a></li>
         </ul>
-    </div>;
+    </div>
+);
 
 // good (jsx)
-var html =
-    <div class="class-for-block">
-        <ul class="class-for-ul">
+var html = (
+    <div className="class-for-block">
+        <ul className="class-for-ul">
             <li>
                 <a href="http://www.domain.com/path/to/page/one/"></a>
             </li>
@@ -128,7 +129,8 @@ var html =
                 <a href="http://www.domain.com/path/to/page/two/"></a>
             </li>
         </ul>
-    </div>;
+    </div>
+);
 
 ```
 
