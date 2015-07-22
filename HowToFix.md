@@ -594,9 +594,9 @@ var foo = {
 
 ### CSS RULE002 [强制] 使用 `4` 个空格做为一个缩进层级，不允许使用 `2` 个空格 或 `tab` 字符。
 
-### CSS CSS039
+### CSS039 [强制] `font-weight` 属性必须使用数值方式描述。
 
-数字值 400 相当于 关键字 normal，700 等价于 bold。
+必须将`font-weight`属性值改为数字，数字值 400 相当于关键字 normal，700 等价于 bold，900 等价于 bolder。
 
 ### CSS RULE046 [强制] 带私有前缀的属性由长到短排列，按冒号位置对齐。
 
@@ -677,4 +677,3 @@ fecs 执行结果如下：
 + *.min.js, *.m.js
 + *.min.css, *.m.css
 + *.min.html, *.m.html, *.tpl.html
-
