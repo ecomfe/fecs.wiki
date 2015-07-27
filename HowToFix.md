@@ -3,6 +3,33 @@
 
 ## JavsScript
 
+
+### JS RULE000 syntax error。
+
+语法错误的原因很多，这里只说最常见的作为 `FIS` 的 **widget** 的写法导致的语法错误。
+
+```javascript
+var mod = function () {
+    // 这里是模块主要代码
+}
+
+return mod;
+```
+
+语法错误的原因是在 `function` 之外使用 `return` 语句。
+
+ `FIS` 的 **widget** 这里之所以可以这样写，是因为 `FIS` 在构建后会自动 `wrap` 一个 `function`。
+
+ 同时兼容 `FIS`，又不会产生语法错误的写法是：
+
+ ```javascript
+ // 主要代码同上
+
+ // return mod; 这里要改成如下：
+ module.exports = mod;
+ ```
+
+
 ### JS RULE003 [强制] 使用 `4` 个空格做为一个缩进层级，不允许使用 `2` 个空格 或 `tab` 字符。
 
 这个问题通常发生在使用 `tab` 作为缩进，还有部分是由于前面出现的代码中有不恰当的换行或缩进影响的，具体需要使用 `fecs` 直接检查查看详细的错误信息。
@@ -594,7 +621,7 @@ var foo = {
 
 ### CSS RULE002 [强制] 使用 `4` 个空格做为一个缩进层级，不允许使用 `2` 个空格 或 `tab` 字符。
 
-### CSS039 [强制] `font-weight` 属性必须使用数值方式描述。
+### CSS RULE039 [强制] `font-weight` 属性必须使用数值方式描述。
 
 必须将`font-weight`属性值改为数字，数字值 400 相当于关键字 normal，700 等价于 bold，900 等价于 bolder。
 
