@@ -18,15 +18,18 @@ return mod;
 
 语法错误的原因是在 `function` 之外使用 `return` 语句。
 
- `FIS` 的 **widget** 这里之所以可以这样写，是因为 `FIS` 在构建后会自动 `wrap` 一个 `function`。
+`FIS` 的 **widget** 这里之所以可以这样写，是因为 `FIS` 在构建后会自动 `wrap` 一个 `function`。
 
- 同时兼容 `FIS`，又不会产生语法错误的写法是：
+同时兼容 `FIS`，又不会产生语法错误的写法是：
 
- ```javascript
- // 主要代码同上
+```javascript
+// 主要代码同上
 
- // return mod; 这里要改成如下：
- module.exports = mod;
+// return mod; 这里要改成如下：
+exports = mod;
+
+// 或者这种：
+// module.exports = mod;
  ```
 
 
