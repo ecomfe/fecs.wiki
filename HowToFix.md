@@ -16,20 +16,20 @@ var mod = function () {
 return mod;
 ```
 
-语法错误的原因是在 `function` 之外使用 `return` 语句。
+语法错误的原因是在 `function` 之外使用 `return` 语句，这是 `FIS 1.x` 的写法, `FIS 2.x` 之后的写法见下面的修正代码。
 
-`FIS` 的 **widget** 这里之所以可以这样写，是因为 `FIS` 在构建后会自动 `wrap` 一个 `function`。
+`FIS 1.x` 的 **widget** 这里之所以可以这样写，是因为 `FIS` 在构建后会自动 `wrap` 一个 `function`。
 
 同时兼容 `FIS`，又不会产生语法错误的写法是：
 
 ```javascript
 // 主要代码同上
 
-// return mod; 这里要改成如下：
-exports = mod;
+// return mod; 这里可以改成如下：
+// exports = mod;
 
-// 或者这种：
-// module.exports = mod;
+// 不过更推荐这种兼容 `commonjs` 的写法：
+module.exports = mod;
  ```
 
 
