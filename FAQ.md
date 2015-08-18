@@ -125,11 +125,11 @@
 
  - [x] [VIM](https://github.com/hushicai/fecs.vim)
  - [x] [WebStorm](https://github.com/leeight/Baidu-FE-Code-Style#webstorm)
- - [ ] Eclipse
+ - [x] [Eclipse](https://github.com/ecomfe/fecs-eclipse)
  - [x] Sublime Text 2/3 [Baidu FE Code Style](https://github.com/leeight/Baidu-FE-Code-Style) [Sublime Helper](https://github.com/baidu-lbs-opn-fe/Sublime-fecsHelper)
  - [x] [Visual Studio Code](https://github.com/21paradox/fecs-visual-studio-code)
 
- 目前正在计划开发 Eclipse 的版本。
+ ~~目前正在计划开发 Eclipse 的版本~~已提供 Eclipse 的插件支持。
 
 
 ### 如何修复 `JS070 [强制] 变量在使用前必须通过 `var` 定义。` 的错误？
