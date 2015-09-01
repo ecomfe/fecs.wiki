@@ -387,7 +387,8 @@ Fronteer.prototype._getLevel = function () {
 
 ### JS RULE070 [强制] 变量在使用前必须通过 `var` 定义。
 
-这是因为使用了非当前文件内定义的全局变量或函数，或者是定义时漏写 `var` 的变量。
+有 3 种情况会导致出现该错误。
+1. 使用了非当前文件内定义的全局变量或函数，或者是定义时漏写 `var` 的变量。
 
 - 使用了 AMD 的项目，应该通过配置 shim 来把非 AMD 模块伪装成 AMD 模块 require。
 
@@ -398,7 +399,7 @@ Fronteer.prototype._getLevel = function () {
 ```
 
 
-- 还有一种错误的写法导致出现的全局变量 bar：
+2. 错误的写法导致出现的全局变量 bar：
 
 ```javascript
 var foo = bar = true;
@@ -411,6 +412,21 @@ var foo = true;
 var bar = foo;
 ```
 
+3. 在代码中，定义的代码在被使用的代码之后（使用变量或函数时，还没出现定义的代码）：
+
+```javascript
+function foo() {
+    bar();
+}
+
+var bar = function () {
+    console.log(baz);
+};
+
+var baz = true;
+```
+
+注意：如果 `bar` 是函数声明则不会报错。
 
 
 
