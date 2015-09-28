@@ -194,7 +194,7 @@ var table = $('foo').DataTable({});
 
 - 再以指定 `registry` 的方式安装 `fecs`：
 
-> $ npm i -g fecs --registry=http://http://npm.internal.baidu.com
+> $ npm i -g fecs --registry=http://npm.internal.baidu.com
 
 如果安装失败，建议多尝试几次。
 
