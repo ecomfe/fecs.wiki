@@ -1,7 +1,7 @@
 常见错误修复
 --------
 
-## JavsScript
+## JavaScript
 
 
 ### JS RULE000 syntax error。
