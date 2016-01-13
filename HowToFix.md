@@ -725,5 +725,6 @@ fecs 执行结果如下：
 对于识别为压缩后文件或模板文件的后缀自动豁免：
 
 + *.min.js, *.m.js
++ *.mock.js, *.mockup.js
 + *.min.css, *.m.css
 + *.min.html, *.m.html, *.tpl.html
