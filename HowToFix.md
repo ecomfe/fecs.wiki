@@ -644,7 +644,7 @@ var foo = {
 
 这样的结果。这里的问题实则是内联的 script 内容的缩进错误。
 
-内联的 script/style 内容的缩进要求在标签本身（<script>/<style>）基础上不做增加，即：
+内联的 script/style 内容的缩进要求在标签本身（\<script\>/\<style\>）基础上不做增加，即：
 
     <!-- bad -->
     <script>
