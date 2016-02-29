@@ -636,6 +636,26 @@ var foo = {
 
 - 后者不允许在 `id` 或 `class` 的值中使用 `ad`（`ad` 通过`-`或`_`与其他字符分隔开，形如：`ad-`, `xx-ad-xx`, `xx-ad`, `ad_`, `xx_ad_xx`, `xx_ad`），否则很大可能会被广告插件过滤。
 
+### HTML003 [强制] 使用 `4` 个空格做为一个缩进层级，不允许使用 `2` 个空格 或 `tab` 字符。（Bad indentation (4 instead 0).）
+
+目前的 cooder 会把对内联的 script/style 内容的检查认为是 html 检查结果，所以有时会出现类似
+
+> HTML003 [强制] 使用 `4` 个空格做为一个缩进层级，不允许使用 `2` 个空格 或 `tab` 字符。（Bad indentation (4 instead 0).）
+
+这样的结果。这里的问题实则是内联的 script 内容的缩进错误。
+
+内联的 script/style 内容的缩进要求在标签本身（<script>/<style>）基础上不做增加，即：
+
+    <!-- bad -->
+    <script>
+        alert('!');
+    </script>
+
+    <!-- good -->
+    <script>
+    alert('!');
+    </script>
+
 ## CSS
 
 ### CSS RULE002 [强制] 使用 `4` 个空格做为一个缩进层级，不允许使用 `2` 个空格 或 `tab` 字符。
