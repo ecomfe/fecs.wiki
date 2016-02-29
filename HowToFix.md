@@ -325,7 +325,7 @@ Fronteer.prototype._getLevel = function () {
 
 ### JS RULE045 [强制] 文件顶部必须包含文件注释，用 `@file` 标识文件说明。
 
-在文件开始，必须使用 `@file` 对当前文件作注释：
+在文件开始，必须使用 `@file` 对当前文件作注释（注意文档注释开始行是两个星号 `/**` ）：
 
 ```javascript
 /**
@@ -452,11 +452,11 @@ var bar = false;
 ```javascript
 var foo = function () {
     bar();
-}
+};
 
 var bar = function () {
     // blablabla
-}
+};
 ```
 
 这种代码的报错主要是因为 bar 的调用在定义之前所致。解决的办法很简单，把 bar 的定义提前：
@@ -465,11 +465,11 @@ var bar = function () {
 ```javascript
 var bar = function () {
     // blablabla
-}
+};
 
 var foo = function () {
     bar();
-}
+};
 ```
 
 也可以把 bar 改成函数声明：
@@ -477,7 +477,7 @@ var foo = function () {
 ```javascript
 var foo = function () {
     bar();
-}
+};
 
 function bar() {
     // blablabla
@@ -527,8 +527,8 @@ var foo = 'bar';
 
 
 
-### JS RULE093 [强制] 对象创建时，如果一个对象的所有 `属性` 均可以不添加引号，则所有 `属性` 不得添加引号。
-### JS RULE094 [强制] 对象创建时，如果任何一个 `属性` 需要添加引号，则所有 `属性` 必须添加 `'`。
+### JS RULE094 [建议] 对象创建时，如果一个对象的所有 `属性` 均可以不添加引号，则所有 `属性` 不得添加引号。
+### JS RULE095 [建议] 对象创建时，如果任何一个 `属性` 需要添加引号，则所有 `属性` 必须添加 `'`。
 
 这两个问题通常和《JS RULE030 [强制] 类的 `方法 / 属性` 使用 `Camel命名法`》相关。
 
