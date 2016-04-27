@@ -113,6 +113,7 @@ eslint 的 `no-extra-semi` 本身不支持以上区分多个场景的识别，�
 
 > [强制] 不要使用 `arguments` 对象，应使用 `...args` 代替。
 
+在 **fecs@0.7.1** 版本之后移除，使用 `prefer-rest-params` 代替。
 
 ### fecs-prefer-class
 
@@ -137,3 +138,12 @@ eslint 的 `no-extra-semi` 本身不支持以上区分多个场景的识别，�
 ### fecs-export-on-declare
 
 > [强制] `export` 与内容定义放在一起。
+
+### fecs-arrow-body-style
+
+> [建议] 箭头函数的函数体只有一个非 `Object Literal` 的单行表达式语句，且作为返回值时，省略 `{}` 和 `return`。
+> [强制] 箭头函数的函数体只有一个 `Object Literal`，且作为返回值时，不得省略 `{}` 和 `return`。
+
+在 eslint 的 `arrow-body-style` 基础上增加了一项配置，允许特定 AST 类型节点单行时加 `return`（或者特定类型节点必须加 `return`），默认配置是对 `ObjectExpression` 类型的节点允许加 `return`。
+
+
