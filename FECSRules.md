@@ -146,4 +146,12 @@ eslint 的 `no-extra-semi` 本身不支持以上区分多个场景的识别，�
 
 在 eslint 的 `arrow-body-style` 基础上增加了一项配置，允许特定 AST 类型节点单行时加 `return`（或者特定类型节点必须加 `return`），默认配置是对 `ObjectExpression` 类型的节点允许加 `return`。
 
+### fecs-max-destructure-depth
+
+> [强制] 不要使用3层及以上的解构。
+
+### fecs-min-vars-per-destructure
+
+> [强制] 仅定义一个变量时不允许使用解构。
+
 
