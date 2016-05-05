@@ -155,3 +155,26 @@ eslint 的 `no-extra-semi` 本身不支持以上区分多个场景的识别，�
 > [强制] 仅定义一个变量时不允许使用解构。
 
 
+### fecs-one-var-per-line
+
+> [强制] 解构多个变量时，如果超过行长度限制，每个解构的变量必须单独一行。
+
+### fecs-no-anonymous-before-rest
+
+> [强制] 使用剩余运算符时，剩余运算符之前的所有元素必需具名。
+
+### fecs-max-calls-in-template
+
+> [强制] 字符串内变量替换时，不要使用 `2` 次及以上的函数调用。
+
+### fecs-no-extra-destructure
+
+> [强制] 如果不节省编写时产生的中间变量，解构表达式 `=` 号右边不允许是 `ObjectLiteral` 和 `ArrayLiteral`。
+
+### fecs-use-standard-promise
+
+> [强制] 使用标准的 `Promise` API。
+
+
+
+
