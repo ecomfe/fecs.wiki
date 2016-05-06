@@ -125,7 +125,8 @@ eslint 的 `no-extra-semi` 本身不支持以上区分多个场景的识别，�
 
 ### fecs-use-method-definition
 
->  [强制] 定义方法时使用 `MethodDefinition` 语法，不使用 `PropertyName: FunctionExpression` 语法。
+> [强制] 定义方法时使用 `MethodDefinition` 语法，不使用 `PropertyName: FunctionExpression` 语法。
+> [建议] 定义对象的方法不应使用箭头函数。
 
 ### fecs-use-property-shorthand
 
