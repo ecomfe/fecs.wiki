@@ -23,7 +23,7 @@ FixMyJS
 `fixmyjs` 主要的目标是修复 `jshint` 检查出的相应错误，因此配置与 `jshint` 公用。
 
 1. <http://jshint.com/docs/options/>
-2. <https://github.com/ecomfe/fecs/blob/master/lib/js/jshint.json>
+2. <https://github.com/ecomfe/fecs/blob/master/lib/js/jshint.yml>
 
 ### 注意事项
 

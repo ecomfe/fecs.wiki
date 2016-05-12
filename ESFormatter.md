@@ -20,7 +20,7 @@ ESFormatter
 ### 默认规则
 
 1. <https://github.com/millermedeiros/esformatter/blob/master/lib/preset/default.json>
-2. <https://github.com/ecomfe/fecs/blob/master/lib/js/esformatter.json>
+2. <https://github.com/ecomfe/fecs/blob/master/lib/js/esformatter.yml>
 
 ### 注意事项
 

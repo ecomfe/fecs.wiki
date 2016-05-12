@@ -27,7 +27,7 @@ CSSHint
 ### 默认规则
 
 1. <https://github.com/ecomfe/node-csshint/blob/master/lib/config.js>
-2. <https://github.com/ecomfe/fecs/blob/master/lib/css/csshint.json>
+2. <https://github.com/ecomfe/fecs/blob/master/lib/css/csshint.yml>
 
 由于部分规则无法实现，加上时间关系，目前对规范的覆盖率只有 62%，以下规则尚未实现：
 

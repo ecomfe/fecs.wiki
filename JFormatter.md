@@ -20,7 +20,7 @@ JFormatter
 ### 默认规则
 
 1. <https://github.com/ecomfe/jformatter/blob/master/.jformatterrc>
-2. <https://github.com/ecomfe/fecs/blob/master/lib/js/jformatter.json>
+2. <https://github.com/ecomfe/fecs/blob/master/lib/js/jformatter.yml>
 
 ### 注意事项
 

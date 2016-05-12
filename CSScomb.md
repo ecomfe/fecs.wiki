@@ -31,7 +31,7 @@ CSScomb
 ### 默认规则
 
 1. <https://github.com/csscomb/csscomb.js/blob/master/doc/options.md>
-2. <https://github.com/ecomfe/fecs/blob/master/lib/css/csscomb.json>
+2. <https://github.com/ecomfe/fecs/blob/master/lib/css/csscomb.yml>
 
 
 ### 注意事项
