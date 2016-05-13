@@ -176,6 +176,9 @@ eslint 的 `no-extra-semi` 本身不支持以上区分多个场景的识别，�
 
 > [强制] 使用标准的 `Promise` API。
 
+### fecs-use-for-of
 
+> [建议] 使用 `Object.keys` 进行对象遍历。
+> [建议] 尽可能使用 `for .. of` 进行遍历。
 
 
