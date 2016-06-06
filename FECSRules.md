@@ -182,3 +182,31 @@ eslint 的 `no-extra-semi` 本身不支持以上区分多个场景的识别，�
 > [建议] 尽可能使用 `for .. of` 进行遍历。
 
 
+### fecs-prefer-spread-element
+
+> [建议] 对数组进行连接操作时，使用数组展开语法。
+> [建议] 不要使用数组展开进行数组的复制操作。
+
+配置项中 copy 为 true 时表明允许使用 SpreadElement 复制数组，默认为 false。
+
+
+### fecs-prefer-async-await
+
+> [强制] 不得为了编写的方便，将可以并行的IO过程串行化。
+> [建议] 使用 `async/await` 代替 `generator` + `co`。
+
+### fecs-shim-promise: "647"
+
+> [强制] 在运行环境中没有 `Promise` 时，将 `Promise` 的实现 `shim` 到 `global` 中。
+
+
+### fecs-no-this-arrow: "622"
+
+> [强制] 一个函数被设计为需要 `call` 和 `apply` 的时候，不能是箭头函数。
+
+
+### fecs-valid-map-set
+
+> [强制] 当键值有可能不是字符串时，必须使用 `Map`；当元素有可能不是字符串时，必须使用 `Set`。
+
+
