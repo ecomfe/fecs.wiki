@@ -195,12 +195,12 @@ eslint 的 `no-extra-semi` 本身不支持以上区分多个场景的识别，�
 > [强制] 不得为了编写的方便，将可以并行的IO过程串行化。
 > [建议] 使用 `async/await` 代替 `generator` + `co`。
 
-### fecs-shim-promise: "647"
+### fecs-shim-promise
 
 > [强制] 在运行环境中没有 `Promise` 时，将 `Promise` 的实现 `shim` 到 `global` 中。
 
 
-### fecs-no-this-arrow: "622"
+### fecs-no-this-arrow
 
 > [强制] 一个函数被设计为需要 `call` 和 `apply` 的时候，不能是箭头函数。
 
