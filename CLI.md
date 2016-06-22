@@ -37,7 +37,7 @@ FECS 命令参数
 |color|c|boolean|true|是否使用颜色高亮|
 |debug|--|boolean|false|是否允许直接抛出 `FECS` 的运行时错误|
 |es|--|number|6|指定 ecmascript 版本，默认 6 为混合模式，使用 babel-eslint 解释，自动检测代码指纹，当指定为 5 时使用 eslint 默认的 parser，指定为 7 时相当于确定为 esnext|
-|format|--|string|--|指定 `check` 命令的结果输出格式，支持 JSON，XML 与 HTML，打开 `silient` 时也不影响输出|
+|format|--|string|--|指定 `check` 命令的结果输出格式，支持 **checkstyle**，**json**，**xml** 与 **html**，打开 `silient` 时也不影响输出|
 |ignore|--|string|--|指定需要忽略的文件模式，多个模式可以使用多个 `--ignore` 指定|
 |lookup|--|boolean|false|是否考虑所有上级目录的配置|
 |level|--|number|--|过滤，只剩下指定级别的错误，选值 0、1 或 2|
