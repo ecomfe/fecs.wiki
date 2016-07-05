@@ -3,7 +3,7 @@
 
 ### 如何安装 FECS？
 
-`FECS` 运行于 [Node.js](http://www.nodejs.org/) 环境，因此需要保证已经安装 Node.JS 之后再执行以下命令：
+`FECS` 运行于 [Node.js](http://www.nodejs.org/) 环境，因此需要保证已经安装 Node.js 之后再执行以下命令：
 
 > $ [sudo] npm install fecs -g
 
