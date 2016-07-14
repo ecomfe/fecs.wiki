@@ -127,7 +127,7 @@
  - [x] [WebStorm](https://github.com/leeight/Baidu-FE-Code-Style#webstorm)
  - [x] [Eclipse](https://github.com/ecomfe/fecs-eclipse)
  - [x] Sublime Text 2/3 [Baidu FE Code Style](https://github.com/leeight/Baidu-FE-Code-Style) [Sublime Helper](https://github.com/baidu-lbs-opn-fe/Sublime-fecsHelper) [SublimeLinter-contrib-fecs](https://github.com/robbenmu/SublimeLinter-contrib-fecs)
- - [x] [Visual Studio Code](https://github.com/21paradox/fecs-visual-studio-code)
+ - [x] Visual Studio Code [fecs-visual-studio-code](https://github.com/21paradox/fecs-visual-studio-code) [VScode-fecs](https://github.com/MarxJiao/VScode-fecs)
  - [x] [Atom](https://github.com/8427003/atom-fecs)
 
  ~~目前正在计划开发 Eclipse 的版本~~已提供 Eclipse 的插件支持。
