@@ -249,5 +249,10 @@ eslint 的 `no-extra-semi` 本身不支持以上区分多个场景的识别，�
 > [强制] 类的继承方案，实现时需要修正 `constructor`。
 > [建议] 声明类时，保证 `constructor` 的正确性。
 
+### fecs-valid-dom-style
+
+> [建议] 尽可能通过为元素添加预定义的 className 来改变元素样式，避免直接操作 style 设置。
+> [强制] 通过 style 对象设置元素样式时，对于带单位非 0 值的属性，不允许省略单位。
+
 
 
