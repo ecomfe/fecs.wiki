@@ -11,7 +11,7 @@
 ### 说明
 
 使用 [fixmyjs](./FixMyJS)、 [jformatter](./JFormatter) 与 [esformatter](./ESFormatter) 对 `当前目录` 下所有 JavaScript 代码进行格式化。
-使用 [cssbeautify](./CSSBeautify) 与 [csscomb](./CSScomb) 对 `当前目录` 下所有 CSS 代码进行格式化。
+使用 [csscomb](./CSScomb) 对 `当前目录` 下所有 CSS 代码进行格式化。
 使用 [HTMLCS](./HTMLCS) 对 `当前目录` 下所有 HTML 代码进行格式化。
 
 
