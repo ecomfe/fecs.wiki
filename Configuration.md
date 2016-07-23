@@ -5,7 +5,7 @@
 
 ```json
 {
-    "files": [glob1, glob2],
+    "files": ["glob1", "glob2"],
     "eslint": {},
     "csshint": {},
     "htmlcs": {},
@@ -61,17 +61,25 @@ eslint:
         no-console: 0
 ```
 
+### 文件
+
+fecs 支持的配置文件为 `.fecsrc`，同时支持 `package.json` 中的 **fecs** 节点配置。
+
+### 格式
+
+fecs 支持 [YAML](http://yaml.org/) 和 [JSON](http://www.json.org/) 格式的配置文件。建议使用表达能力更强而书写更简便的 [YAML](http://yaml.org/)。
+
 ### 优先级
 
-当项目未使用配置文件时，fecs 使用内置的默认配置。而用户指定配置的优先级会高于默认配置，因此用户配置并无需全量配置，只需针对性添加或修改配置。
+当项目未使用配置文件时，fecs 使用内置的默认配置。用户指定配置的优先级会高于默认配置，因此用户配置并无需全量配置，只需针对性添加或修改配置。
 
-fecs 同时支持在 `package.json` 中使用 **fecs** 字段配置，当同目录下同时出现 `.fecsrc` 与 `package.json` 时，以 `package.json` 中的 **fecs** 配置优先并 merge（注意并不是忽略 `.fecsrc` 中的配置）。
+- 当同目录下同时出现 `.fecsrc` 与 `package.json` 时，以 `package.json` 中的 **fecs** 配置优先并 merge（注意并不是忽略 `.fecsrc` 中的配置）。
 
 - 当被检查、格式化文件所在目录及上级目录同时出现配置文件时，配置文件离被检查、格式化文件越近，优先级越高。
 
-- 当命令行参数指定 `no-lookup` 或 `lookup=false` 时，将忽略所有用户的文件配置。
-
 - 对于代码检查，在文件内使用注释指令配置的规则，优先级最高。
+
+- 当命令行参数指定 `no-lookup` 或 `lookup=false` 时，将忽略所有用户的文件配置。
 
 
 ### 参考
