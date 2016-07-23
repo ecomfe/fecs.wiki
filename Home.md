@@ -35,3 +35,7 @@ FECS 是基于 Node.js 的前端代码风格工具套件，包含对 JavaScript�
 
 [FECS 命令参数](./CLI)
 
+### FECS 配置文件
+
+[配置](./Configuration)
+
