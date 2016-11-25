@@ -93,4 +93,4 @@ ESLint
 
 ### 更多配置方式
 
-<http://eslint.org/docs/configuring/>
+<http://eslint.org/docs/user-guide/configuring>
