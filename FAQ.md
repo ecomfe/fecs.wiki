@@ -191,7 +191,7 @@ var table = $('foo').DataTable({});
 
 > $ jumbo install nodejs
 
-建议安装 `0.10.0` 以上版本的。
+建议安装 `4.x` 以上版本。
 
 - 再以指定 `registry` 的方式安装 `fecs`：
 
